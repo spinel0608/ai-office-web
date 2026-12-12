@@ -6,11 +6,26 @@
     <title>AI 비서실 · 비서실 지시 미리보기</title>
     <link rel="stylesheet" href="styles.css" />
     <style>
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+      }
       .preview-note {
+        flex: 0 0 auto;
         margin: 0;
         padding: 10px 16px 0;
         font-size: 12px;
         color: #8a867c;
+      }
+      .app {
+        flex: 1;
+        height: auto;
+        min-height: 0;
       }
     </style>
   </head>

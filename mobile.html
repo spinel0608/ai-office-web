@@ -37,12 +37,32 @@
     <div class="frames">
       <div class="frame">
         <p>390 × 844 · 에이전트 채팅방(미리보기)</p>
-        <iframe src="preview.html" title="에이전트 채팅방 미리보기"></iframe>
+        <iframe id="frame-room" title="에이전트 채팅방 미리보기"></iframe>
       </div>
       <div class="frame">
         <p>390 × 844 · 비서실 지시(미리보기)</p>
-        <iframe src="preview-desk.html" title="비서실 지시 미리보기"></iframe>
+        <iframe id="frame-desk" title="비서실 지시 미리보기"></iframe>
       </div>
     </div>
+
+    <script>
+      // 같은 HTML 을 390px 뷰포트의 iframe 안에 그려 넣는다.
+      // (srcdoc 은 부모 문서 기준 상대경로를 쓰므로 styles.css 가 그대로 적용된다)
+      function loadInto(id, url) {
+        fetch(url)
+          .then(function (res) {
+            return res.text();
+          })
+          .then(function (html) {
+            document.getElementById(id).srcdoc = html;
+          })
+          .catch(function () {
+            document.getElementById(id).srcdoc =
+              '<p style="padding:16px;font:14px sans-serif">' + url + " 를 불러오지 못했어요.</p>";
+          });
+      }
+      loadInto("frame-room", "preview.html");
+      loadInto("frame-desk", "preview-desk.html");
+    </script>
   </body>
 </html>

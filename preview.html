@@ -6,12 +6,27 @@
     <title>AI 비서실 · 화면 미리보기</title>
     <link rel="stylesheet" href="styles.css" />
     <style>
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+      }
       .preview-note {
+        flex: 0 0 auto;
         max-width: 720px;
         margin: 0 auto;
         padding: 12px 16px 0;
         font-size: 12px;
         color: #8a867c;
+      }
+      .app {
+        flex: 1;
+        height: auto;
+        min-height: 0;
       }
     </style>
   </head>

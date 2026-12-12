@@ -115,7 +115,8 @@ body {
   flex-direction: column;
   max-width: 720px;
   margin: 0 auto;
-  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
   background: var(--bg);
 }
 
@@ -184,14 +185,23 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  overflow: hidden;
   padding: 14px 16px 0;
 }
 
 .panel {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 14px;
   min-height: 0;
+  overflow: hidden;
+}
+
+/* 탭 1 은 목록이 길어질 수 있으니 패널 자체가 스크롤된다 */
+#panel-desk {
+  overflow-y: auto;
+  padding-bottom: 12px;
 }
 
 /* ---------------- 공통 요소 ---------------- */
@@ -395,6 +405,7 @@ body {
   color: var(--muted);
   font-size: 13px;
   text-align: center;
+  white-space: pre-line;
   padding: 28px 0;
 }
 
@@ -458,7 +469,7 @@ body {
 
 .chat {
   flex: 1;
-  min-height: 300px;
+  min-height: 0;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -602,13 +613,12 @@ body {
 
 /* 입력창 */
 .composer {
-  position: sticky;
-  bottom: 0;
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 10px 0 calc(14px + env(safe-area-inset-bottom));
-  background: linear-gradient(to top, var(--bg) 72%, rgba(246, 245, 241, 0));
+  background: var(--bg);
 }
 
 .mode-toggle {
@@ -746,7 +756,7 @@ body {
   }
 
   .chat {
-    min-height: 240px;
+    min-height: 0;
   }
 
   .toast {
@@ -758,9 +768,5 @@ body {
   .app {
     border-left: 1px solid var(--line);
     border-right: 1px solid var(--line);
-  }
-
-  .chat {
-    min-height: 420px;
   }
 }
