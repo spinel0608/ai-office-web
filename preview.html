@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AI 비서실 · 화면 미리보기</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .preview-note {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 12px 16px 0;
+        font-size: 12px;
+        color: #8a867c;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      디자인 미리보기입니다. 실제 데이터/로그인과 무관한 정적 샘플입니다.
+      (styles.css 를 그대로 쓰므로 390px 반응형 확인용으로 쓸 수 있어요.)
+    -->
+    <p class="preview-note">디자인 미리보기 · 아래 대화는 샘플입니다. 실제 화면은 index.html 입니다.</p>
+
+    <div class="app">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">🗂️</span><span>AI 비서실</span></div>
+        <div class="who">
+          <span class="email">owner@example.com</span>
+          <button type="button" class="ghost small">로그아웃</button>
+        </div>
+      </header>
+
+      <nav class="tabs">
+        <button type="button" class="tab">비서실 지시</button>
+        <button type="button" class="tab active">에이전트 채팅방</button>
+      </nav>
+
+      <main class="main">
+        <section class="panel">
+          <div class="room-bar">
+            <span class="status waiting">다음 답변을 기다려요 · 2건 대기</span>
+            <div class="room-actions">
+              <button type="button" class="ghost small">정리</button>
+              <button type="button" class="ghost small" disabled>되돌리기</button>
+            </div>
+          </div>
+
+          <div class="chat">
+            <!-- 1턴: 내 주제 -->
+            <div class="msg-row">
+              <div class="pill-badge">회의 1/4</div>
+              <div class="bubble me">연말 고객 감사 이벤트 아이디어 좀 모아 줘</div>
+            </div>
+
+            <!-- 1턴 답변: 뮤즈 -->
+            <div class="their">
+              <div class="their-head">
+                <span class="avatar muse">🌙</span>
+                <span class="who-name">뮤즈</span>
+                <span class="time">19:40</span>
+              </div>
+              <div class="bubble muse">
+                기획 아이디어부터: ① 12월 한정 리워드 2배 ② 감사 카드 + 소액 기프티콘 ③ 연말 결산 리포트를
+                고객에게 보내 주는 캠페인. 예산과 채널만 알려주면 더 좁혀 볼게요.
+              </div>
+            </div>
+
+            <!-- 2턴 중계 배지 -->
+            <div class="msg-row">
+              <div class="meeting-badge">🤝 회의 2/4 · 피클AI에게 전달 중</div>
+            </div>
+
+            <!-- 2턴 답변: 피클 -->
+            <div class="their">
+              <div class="their-head">
+                <span class="avatar pickle">🥒</span>
+                <span class="who-name">피클</span>
+                <span class="time">19:41</span>
+              </div>
+              <div class="bubble pickle">
+                실행 쪽으로 보면 ③이 제일 싸게 먹혀요. 이미 있는 주문 데이터로 리포트를 만들어 메일로
+                보내면 추가 비용 거의 없고, 12월 20일 전에 한 번 보내는 게 좋아요.
+              </div>
+            </div>
+
+            <!-- 3턴 중계 배지 -->
+            <div class="msg-row">
+              <div class="meeting-badge">🤝 회의 3/4 · 뮤즈에게 전달 중</div>
+            </div>
+
+            <!-- 3턴 답변: 뮤즈 -->
+            <div class="their">
+              <div class="their-head">
+                <span class="avatar muse">🌙</span>
+                <span class="who-name">뮤즈</span>
+                <span class="time">19:42</span>
+              </div>
+              <div class="bubble muse">
+                동의해요. 문구는 "올 한 해 함께해 주셔서 감사합니다" 톤으로 짧게, 쿠폰은 1월 5일까지
+                쓰게 하면 재방문으로 이어져요.
+              </div>
+            </div>
+
+            <!-- 4턴 답변 + 종료 -->
+            <div class="their">
+              <div class="their-head">
+                <span class="avatar pickle">🥒</span>
+                <span class="who-name">피클</span>
+                <span class="time">19:43</span>
+              </div>
+              <div class="bubble pickle">
+                정리하면 이번 주에 대상 명단 뽑고, 다음 주 화요일에 발송 예약. 제가 그 일정으로 캘린더에
+                잡아 둘까요?
+              </div>
+            </div>
+            <div class="msg-row">
+              <div class="meeting-badge done">🏁 회의 4/4 종료</div>
+            </div>
+
+            <!-- 1회 질문 -->
+            <div class="msg-row">
+              <div class="bubble me">내일 아침 브리핑에 뭐 넣을지 정리해 줘</div>
+            </div>
+            <div class="their">
+              <div class="their-head">
+                <span class="avatar muse">🌙</span>
+                <span class="who-name">뮤즈</span>
+                <span class="time">19:45</span>
+              </div>
+              <div class="bubble muse">
+                무료체험단 당첨 결과, 리뷰노트 마감 2건, 오늘 쌀먹 미발표 1건, 그리고 오후 6시 실트 글
+                초안까지 넣으면 좋겠어요.
+              </div>
+            </div>
+          </div>
+
+          <div class="composer">
+            <div class="mode-toggle">
+              <button type="button" class="mode">💬 1회 질문</button>
+              <button type="button" class="mode active">🤝 자동 회의</button>
+            </div>
+            <div class="pills">
+              <button type="button" class="pill active">4턴</button>
+              <button type="button" class="pill">6턴</button>
+              <button type="button" class="pill">8턴</button>
+            </div>
+            <p class="hint">4턴 회의를 시작해요. 뮤즈 → 피클 순서로 번갈아 답해요.</p>
+            <div class="input-row">
+              <textarea class="textarea" rows="1" placeholder="회의 주제를 입력하세요 (4턴)"></textarea>
+              <button type="button" class="primary">보내기</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AI 비서실 · 비서실 지시 미리보기</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .preview-note {
+        margin: 0;
+        padding: 10px 16px 0;
+        font-size: 12px;
+        color: #8a867c;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 디자인 미리보기(정적 샘플) · 실제 화면은 index.html -->
+    <p class="preview-note">디자인 미리보기 · 샘플</p>
+
+    <div class="app">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">🗂️</span><span>AI 비서실</span></div>
+        <div class="who">
+          <span class="email">owner@example.com</span>
+          <button type="button" class="ghost small">로그아웃</button>
+        </div>
+      </header>
+
+      <nav class="tabs">
+        <button type="button" class="tab active">비서실 지시</button>
+        <button type="button" class="tab">에이전트 채팅방</button>
+      </nav>
+
+      <main class="main">
+        <section class="panel">
+          <div class="card">
+            <div class="label-row">
+              <span class="label">대상</span>
+              <span class="hint">답하는 쪽이 달라요</span>
+            </div>
+            <div class="targets">
+              <button type="button" class="target active">
+                <span class="dot muse"></span>뮤즈
+              </button>
+              <button type="button" class="target">
+                <span class="dot pickle"></span>피클
+              </button>
+            </div>
+            <textarea class="textarea" rows="3" placeholder="한 번 묻고 한 번 답해요. 무엇이든 물어보세요."></textarea>
+            <div class="row">
+              <p class="hint">한 번 질문하면 25초 안에 답이 와요.</p>
+              <button type="button" class="primary">지시 보내기</button>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2>받은 답변</h2>
+            <span class="muted">3건</span>
+          </div>
+
+          <div class="replies">
+            <div class="reply-card">
+              <div class="reply-meta">
+                <span class="who-tag muse">뮤즈</span>
+                <span class="time">19:45</span>
+              </div>
+              <div class="reply-body">
+                내일 아침 브리핑에는 무료체험단 결과, 리뷰노트 마감 2건, 쌀먹 미발표 1건, 오후 6시 실트
+                글 초안을 넣으면 좋겠어요.
+              </div>
+              <div class="reply-quote">내 질문: 내일 아침 브리핑에 뭐 넣을지 정리해 줘</div>
+            </div>
+
+            <div class="reply-card">
+              <div class="reply-meta">
+                <span class="who-tag pickle">피클</span>
+                <span class="time">19:20</span>
+              </div>
+              <div class="reply-body">
+                택배 2건 오늘 도착 예정이에요. 하나는 경비실, 하나는 문 앞. 저녁 7시 전에 한 번 더
+                확인해 둘게요.
+              </div>
+              <div class="reply-quote">내 질문: 오늘 오는 택배 있어?</div>
+            </div>
+
+            <div class="reply-card">
+              <div class="reply-meta">
+                <span class="who-tag muse">뮤즈</span>
+                <span class="time">18:02</span>
+              </div>
+              <div class="reply-body">
+                이번 주 금요일 오후는 비 소식이 있어요. 야외 일정은 목요일로 옮기는 걸 추천해요.
+              </div>
+              <div class="reply-quote">내 질문: 금요일 야외 약속 괜찮을까?</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
