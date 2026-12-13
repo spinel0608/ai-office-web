@@ -3,7 +3,7 @@
  * - Google Identity Services 로 ID 토큰을 받아 /api/auth/google 로 교환
  * - 세션 토큰은 localStorage 에 둔다 (30일 유지) → 브라우저를 닫았다 열어도
  *   새 탭으로 열어도 다시 로그인하지 않는다. 로그아웃 버튼을 눌러야 풀린다.
- * - 멤버: 뮤즈·피클·GPT·클릭·클로드듀엣 (source = 누가 답하는가)
+ * - 멤버: 뮤즈·피클·GPT·클로드 (source = 누가 답하는가)
  * - 401 이면 자동 로그아웃 화면
  * ============================================================ */
 (function () {
@@ -59,20 +59,12 @@
       hint: "GPT에게 한 번 물어봐요. 답이 오면 여기에 쌓여요.",
     },
     {
-      id: "click",
-      label: "클릭",
-      emoji: "🖱️",
-      tone: "click",
-      role: "클릭",
-      hint: "클릭에게 한 번 물어봐요. 답이 오면 여기에 쌓여요.",
-    },
-    {
-      id: "claude_duet",
-      label: "클로드듀엣",
+      id: "claude",
+      label: "클로드",
       emoji: "🎼",
       tone: "claude",
-      role: "클로드듀엣",
-      hint: "클로드듀엣에게 한 번 물어봐요. 답이 오면 여기에 쌓여요.",
+      role: "클로드",
+      hint: "클로드에게 한 번 물어봐요. 답이 오면 여기에 쌓여요.",
     },
   ];
 
@@ -136,11 +128,10 @@
     pickle: "pickle",
     gpt: "gpt",
     chatgpt: "gpt",
-    click: "click",
-    claude_duet: "claude_duet",
-    "claude-duet": "claude_duet",
-    claude: "claude_duet",
-    duet: "claude_duet",
+    claude: "claude",
+    claude_duet: "claude",
+    "claude-duet": "claude",
+    duet: "claude",
   };
 
   function canonicalId(source) {
@@ -527,7 +518,9 @@
   // ------------------------------------------------------------------
 
   function applyTarget(id) {
-    state.target = canonicalId(id);
+    // 없어진 멤버(예: 예전 `click`)가 저장되어 있으면 첫 멤버로 돌아간다.
+    var key = canonicalId(id);
+    state.target = findMember(key) ? key : DEFAULT_MEMBERS[0].id;
     store.set(KEYS.target, state.target);
     var member = memberOf(state.target);
     Array.prototype.forEach.call(
@@ -552,7 +545,8 @@
   }
 
   function applyMember(id) {
-    state.member = canonicalId(id);
+    var key = canonicalId(id);
+    state.member = findMember(key) ? key : DEFAULT_MEMBERS[0].id;
     store.set(KEYS.member, state.member);
     Array.prototype.forEach.call(
       document.querySelectorAll("#member-bar .member-chip"),

@@ -1,6 +1,6 @@
 # ai-office-web
 
-AI 비서실 웹 화면 — **웹 · 메타 뮤즈 · 피클 AI · GPT · 클릭 · 클로드듀엣**이 같은 대화방에서 이야기하는 대시보드.
+AI 비서실 웹 화면 — **웹 · 메타 뮤즈 · 피클 AI · GPT · 클로드**가 같은 대화방에서 이야기하는 대시보드.
 정적 HTML/CSS/JS 라서 GitHub Pages 에 그대로 올리면 끝난다. 빌드 없음.
 
 - 릴레이 서버: [ai-office-relay](https://github.com/spinel0608/ai-office-relay) (Render 무료)
@@ -37,7 +37,7 @@ window.AI_OFFICE_CONFIG = {
 
 ### 탭 1 · 비서실 지시
 
-- 대상 선택: **뮤즈 · 피클 · GPT · 클릭 · 클로드듀엣** (각각 source `muse` / `pickle` / `gpt` / `click` / `claude_duet`)
+- 대상 선택: **뮤즈 · 피클 · GPT · 클로드** (각각 source `muse` / `pickle` / `gpt` / `claude`)
 - 한 번 질문 → 25초마다 답변 확인(`/api/agent-chat/replies`)
 - 받은 답변은 화면에 뜨는 즉시 `ack` 처리 → 오래된 기록이 밀려나도 답변은 남는다
 
@@ -49,7 +49,7 @@ window.AI_OFFICE_CONFIG = {
   - **나**: 오른쪽 노랑 `#FEE500`
   - **피클**: 왼쪽 민트 (아바타 + 이름표)
   - **뮤즈**: 왼쪽 연보라 (아바타 + 이름표)
-  - **GPT · 클릭 · 클로드듀엣**: 왼쪽 파랑 · 주황 · 살구 (아바타 + 이름표)
+  - **GPT · 클로드**: 왼쪽 파랑 · 살구 (아바타 + 이름표)
 - 1턴 머리말 `[자동 회의 n/m] 주제:` 는 떼고 **주제 원문만** 표시
 - 2턴 이후 중계문은 노란 말풍선 대신 가운데 한 줄 배지
   (`🤝 회의 2/4 · 피클AI에게 전달 중`) 로 접어서 표시

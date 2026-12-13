@@ -771,15 +771,15 @@ body {
   }
 }
 
-/* ---------------- 멤버 확장 (GPT·클릭·클로드듀엣) ---------------- */
+/* ---------------- 멤버 확장 (GPT·클로드) ---------------- */
 
-/* 대상 버튼 5개: 390px에서도 3 + 2로 접힌다 */
+/* 대상 버튼 4개: 390px에서도 2 + 2로 접힌다 */
 .targets {
   flex-wrap: wrap;
 }
 
 .target {
-  flex: 1 1 calc(33.333% - 8px);
+  flex: 1 1 calc(50% - 8px);
   min-width: 88px;
   padding: 9px 6px;
   font-size: 13px;
@@ -788,10 +788,6 @@ body {
 
 .dot.gpt {
   background: #a9c8ff;
-}
-
-.dot.click {
-  background: #ffc98b;
 }
 
 .dot.claude {
@@ -858,11 +854,6 @@ body {
   color: #23407a;
 }
 
-.who-tag.click {
-  background: #fff0dc;
-  color: #7a4a12;
-}
-
 .who-tag.claude {
   background: #fbe6dd;
   color: #6b3222;
@@ -875,12 +866,6 @@ body {
   border-bottom-left-radius: 5px;
 }
 
-.bubble.click {
-  background: #fff0dc;
-  color: #6b3f0c;
-  border-bottom-left-radius: 5px;
-}
-
 .bubble.claude {
   background: #fbe6dd;
   color: #5c2a1b;
@@ -889,10 +874,6 @@ body {
 
 .avatar.gpt {
   background: #c9dcff;
-}
-
-.avatar.click {
-  background: #ffd9ab;
 }
 
 .avatar.claude {
