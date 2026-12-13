@@ -770,3 +770,131 @@ body {
     border-right: 1px solid var(--line);
   }
 }
+
+/* ---------------- 멤버 확장 (GPT·클릭·클로드듀엣) ---------------- */
+
+/* 대상 버튼 5개: 390px에서도 3 + 2로 접힌다 */
+.targets {
+  flex-wrap: wrap;
+}
+
+.target {
+  flex: 1 1 calc(33.333% - 8px);
+  min-width: 88px;
+  padding: 9px 6px;
+  font-size: 13px;
+  gap: 6px;
+}
+
+.dot.gpt {
+  background: #a9c8ff;
+}
+
+.dot.click {
+  background: #ffc98b;
+}
+
+.dot.claude {
+  background: #f0b7a4;
+}
+
+/* 채팅방 멤버 지목 줄 */
+.member-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.member-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.member-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.member-chip.active {
+  border-color: var(--text);
+  color: var(--text);
+  font-weight: 700;
+  background: #fbfaf7;
+}
+
+.chip-count {
+  background: #2a2a28;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 15px;
+  padding: 0 5px;
+}
+
+.pills.wrap {
+  flex-wrap: wrap;
+}
+
+.pills .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 답변 카드 이름표 */
+.who-tag.gpt {
+  background: #e6efff;
+  color: #23407a;
+}
+
+.who-tag.click {
+  background: #fff0dc;
+  color: #7a4a12;
+}
+
+.who-tag.claude {
+  background: #fbe6dd;
+  color: #6b3222;
+}
+
+/* 채팅방 말풍선 */
+.bubble.gpt {
+  background: #e6efff;
+  color: #1d3566;
+  border-bottom-left-radius: 5px;
+}
+
+.bubble.click {
+  background: #fff0dc;
+  color: #6b3f0c;
+  border-bottom-left-radius: 5px;
+}
+
+.bubble.claude {
+  background: #fbe6dd;
+  color: #5c2a1b;
+  border-bottom-left-radius: 5px;
+}
+
+.avatar.gpt {
+  background: #c9dcff;
+}
+
+.avatar.click {
+  background: #ffd9ab;
+}
+
+.avatar.claude {
+  background: #f7cdbd;
+}

@@ -13,7 +13,7 @@
       <div class="login-card">
         <div class="login-mark" aria-hidden="true">🗂️</div>
         <h1>AI 비서실</h1>
-        <p class="login-sub">뮤즈와 피클이 함께 답하는 나만의 비서실</p>
+        <p class="login-sub">뮤즈·피클·GPT·클릭·클로드듀엣이 함께 답하는 나만의 비서실</p>
         <div id="gsi-button" class="gsi"></div>
         <p id="login-message" class="login-message" role="status"></p>
         <p class="login-foot">허용된 구글 계정만 들어올 수 있어요.</p>
@@ -47,14 +47,7 @@
               <span class="label">대상</span>
               <span class="hint">답하는 쪽이 달라요</span>
             </div>
-            <div id="target-group" class="targets">
-              <button type="button" class="target active" data-target="web">
-                <span class="dot muse" aria-hidden="true"></span>뮤즈
-              </button>
-              <button type="button" class="target" data-target="pickle">
-                <span class="dot pickle" aria-hidden="true"></span>피클
-              </button>
-            </div>
+            <div id="target-group" class="targets" role="group" aria-label="지시할 멤버"></div>
             <textarea
               id="desk-input"
               class="textarea"
@@ -89,6 +82,7 @@
           <div id="chat" class="chat" aria-live="polite"></div>
 
           <div class="composer">
+            <div id="member-bar" class="member-bar" role="group" aria-label="답할 멤버 지목"></div>
             <div id="mode-group" class="mode-toggle" role="group" aria-label="질문 방식">
               <button type="button" class="mode active" data-mode="single">💬 1회 질문</button>
               <button type="button" class="mode" data-mode="meeting">🤝 자동 회의</button>
@@ -98,6 +92,7 @@
               <button type="button" class="pill" data-turns="6">6턴</button>
               <button type="button" class="pill" data-turns="8">8턴</button>
             </div>
+            <div id="meeting-members" class="pills wrap hidden" role="group" aria-label="회의 참여 멤버"></div>
             <p id="composer-hint" class="hint">한 번 묻고 한 번 답해요.</p>
             <div class="input-row">
               <textarea id="room-input" class="textarea" rows="1" placeholder="질문을 입력하세요"></textarea>
