@@ -794,6 +794,14 @@ body {
   background: #f0b7a4;
 }
 
+.dot.gemini {
+  background: #8ee0d0;
+}
+
+.dot.all {
+  background: linear-gradient(135deg, #b8b8ff, #8ee0d0, #f0b7a4);
+}
+
 /* 채팅방 멤버 지목 줄 */
 .member-bar {
   display: flex;
@@ -859,6 +867,11 @@ body {
   color: #6b3222;
 }
 
+.who-tag.gemini {
+  background: #e1f7f3;
+  color: #16594f;
+}
+
 /* 채팅방 말풍선 */
 .bubble.gpt {
   background: #e6efff;
@@ -872,10 +885,20 @@ body {
   border-bottom-left-radius: 5px;
 }
 
+.bubble.gemini {
+  background: #e1f7f3;
+  color: #134a41;
+  border-bottom-left-radius: 5px;
+}
+
 .avatar.gpt {
   background: #c9dcff;
 }
 
 .avatar.claude {
   background: #f7cdbd;
+}
+
+.avatar.gemini {
+  background: #bceee4;
 }

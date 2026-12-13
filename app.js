@@ -66,6 +66,14 @@
       role: "클로드",
       hint: "클로드에게 한 번 물어봐요. 답이 오면 여기에 쌓여요.",
     },
+    {
+      id: "gemini",
+      label: "제미나이",
+      emoji: "✨",
+      tone: "gemini",
+      role: "제미나이",
+      hint: "제미나이에게 한 번 물어봐요. 답이 오면 여기에 쌓여요.",
+    },
   ];
 
   // ------------------------------------------------------------------
@@ -520,9 +528,10 @@
   function applyTarget(id) {
     // 없어진 멤버(예: 예전 `click`)가 저장되어 있으면 첫 멤버로 돌아간다.
     var key = canonicalId(id);
-    state.target = findMember(key) ? key : DEFAULT_MEMBERS[0].id;
+    var isAll = key === "all";
+    state.target = isAll || findMember(key) ? key : DEFAULT_MEMBERS[0].id;
     store.set(KEYS.target, state.target);
-    var member = memberOf(state.target);
+    var member = isAll ? null : memberOf(state.target);
     Array.prototype.forEach.call(
       document.querySelectorAll("#target-group .target"),
       function (button) {
@@ -534,19 +543,28 @@
       }
     );
     var hint = $("desk-hint");
-    if (hint) hint.textContent = member.hint || "한 번 묻고 한 번 답해요.";
+    if (hint) {
+      hint.textContent = isAll
+        ? state.members.length + "명 모두에게 똑같은 말을 한 번에 보내요."
+        : member.hint || "한 번 묻고 한 번 답해요.";
+    }
     var input = $("desk-input");
     if (input) {
-      input.placeholder =
-        state.target === "pickle"
-          ? "피클에게 한 번 물어보세요. 다음 5분 체크에 답해요."
-          : member.label + "에게 한 번 물어보세요.";
+      if (isAll) {
+        input.placeholder = state.members.length + "명 모두에게 한 번에 물어보세요.";
+      } else {
+        input.placeholder =
+          state.target === "pickle"
+            ? "피클에게 한 번 물어보세요. 다음 10분 체크에 답해요."
+            : member.label + "에게 한 번 물어보세요.";
+      }
     }
   }
 
   function applyMember(id) {
     var key = canonicalId(id);
-    state.member = findMember(key) ? key : DEFAULT_MEMBERS[0].id;
+    var isAll = key === "all";
+    state.member = isAll || findMember(key) ? key : DEFAULT_MEMBERS[0].id;
     store.set(KEYS.member, state.member);
     Array.prototype.forEach.call(
       document.querySelectorAll("#member-bar .member-chip"),
@@ -606,9 +624,18 @@
   }
 
   function renderMembers() {
+    var allSpec = { id: "all", label: "전체(모두)", tone: "all", pending: 0 };
+
     var desk = $("target-group");
     if (desk) {
       desk.textContent = "";
+      var allDeskBtn = memberChip(allSpec, "target", false);
+      allDeskBtn.dataset.target = "all";
+      allDeskBtn.addEventListener("click", function () {
+        applyTarget("all");
+      });
+      desk.appendChild(allDeskBtn);
+
       state.members.forEach(function (member) {
         var button = memberChip(member, "target", false);
         button.dataset.target = member.id;
@@ -622,6 +649,14 @@
     var bar = $("member-bar");
     if (bar) {
       bar.textContent = "";
+      var allBarBtn = memberChip(allSpec, "member-chip", false);
+      allBarBtn.dataset.member = "all";
+      allBarBtn.title = "모두에게 똑같은 말 한 번에 보내기";
+      allBarBtn.addEventListener("click", function () {
+        applyMember("all");
+      });
+      bar.appendChild(allBarBtn);
+
       state.members.forEach(function (member) {
         var button = memberChip(member, "member-chip", true);
         button.dataset.member = member.id;
@@ -739,17 +774,32 @@
     }
     if (state.sending) return;
 
-    var member = memberOf(state.target);
+    var isAll = state.target === "all";
+    var member = isAll ? null : memberOf(state.target);
     state.sending = true;
     setBusy("desk-send", true, "보내는 중…");
     try {
-      await api("/api/agent-chat/send", {
-        method: "POST",
-        body: { message: text, source: state.target, meeting_turns: 1 },
-      });
-      input.value = "";
-      autoGrow(input);
-      toast(member.label + "에게 전달했어요. " + (member.hint || ""));
+      if (isAll) {
+        await Promise.all(
+          state.members.map(function (m) {
+            return api("/api/agent-chat/send", {
+              method: "POST",
+              body: { message: text, source: m.id, meeting_turns: 1 },
+            });
+          })
+        );
+        input.value = "";
+        autoGrow(input);
+        toast(state.members.length + "명 모두에게 전달했어요.");
+      } else {
+        await api("/api/agent-chat/send", {
+          method: "POST",
+          body: { message: text, source: state.target, meeting_turns: 1 },
+        });
+        input.value = "";
+        autoGrow(input);
+        toast(member.label + "에게 전달했어요. " + (member.hint || ""));
+      }
       setTimeout(function () {
         loadReplies({ silent: true });
       }, 1200);
@@ -882,6 +932,9 @@
         meetingOrderLabels().join(" → ") +
         " 순서로 번갈아 답해요.";
       input.placeholder = "회의 주제를 입력하세요 (" + state.turns + "턴)";
+    } else if (state.member === "all") {
+      hint.textContent = state.members.length + "명 모두에게 똑같은 말을 한 번에 보내요 (각자 답해요).";
+      input.placeholder = state.members.length + "명 모두에게 질문을 입력하세요";
     } else {
       var member = memberOf(state.member);
       hint.textContent = member.label + "에게 한 번 묻고 한 번 답해요.";
@@ -900,19 +953,29 @@
     if (state.sending) return;
 
     var meeting = state.mode === "meeting";
-    var body = meeting
-      ? {
-          message: text,
-          source: state.meetingMembers[0],
-          meeting_turns: state.turns,
-          members: state.meetingMembers,
-        }
-      : { message: text, source: state.member, meeting_turns: 1 };
-
     state.sending = true;
     setBusy("room-send", true, "보내는 중…");
     try {
-      await api("/api/agent-chat/send", { method: "POST", body: body });
+      if (!meeting && state.member === "all") {
+        await Promise.all(
+          state.members.map(function (m) {
+            return api("/api/agent-chat/send", {
+              method: "POST",
+              body: { message: text, source: m.id, meeting_turns: 1 },
+            });
+          })
+        );
+      } else {
+        var body = meeting
+          ? {
+              message: text,
+              source: state.meetingMembers[0],
+              meeting_turns: state.turns,
+              members: state.meetingMembers,
+            }
+          : { message: text, source: state.member, meeting_turns: 1 };
+        await api("/api/agent-chat/send", { method: "POST", body: body });
+      }
       input.value = "";
       autoGrow(input);
       if (state.hiddenFeed) undoCleanup();
